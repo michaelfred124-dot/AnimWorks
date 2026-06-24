@@ -1,0 +1,2345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Harvey Newman - 3D Animation & Rigging Tutor | AnimWorks</title>
+  <!-- Google Fonts: Montserrat (Headings) and Poppins (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* Reset & CSS Variables */
+    :root {
+      --bg-color: #121212;
+      --card-bg: #1a1a1a;
+      --card-bg-hover: #222222;
+      --accent-gold: #e4ac01;
+      --accent-gold-glow: rgba(228, 172, 1, 0.35);
+      --accent-green: #10b981;
+      
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.65); /* Neutral light grey body text */
+      --text-dark: #000000;
+      --border-color: rgba(255, 255, 255, 0.08); /* Light grey borders matching anim works */
+      --border-color-hover: rgba(255, 255, 255, 0.15);
+      
+      --shadow-premium: 0 30px 60px rgba(0, 0, 0, 0.8);
+      --font-heading: 'Montserrat', sans-serif;
+      --font-body: 'Poppins', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-color);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2a2a;
+      border-radius: 5px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent-gold);
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      letter-spacing: -0.5px;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--accent-gold);
+      color: var(--text-dark);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      padding: 14px 28px;
+      border: none;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      box-shadow: 0 4px 14px rgba(228, 172, 1, 0.2);
+    }
+
+    .btn:hover {
+      background-color: #fcd535;
+      box-shadow: 0 6px 20px rgba(228, 172, 1, 0.4);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      box-shadow: none;
+    }
+
+    .btn-outline:hover {
+      background-color: rgba(255, 255, 255, 0.05);
+      border-color: var(--text-main);
+      transform: translateY(-2px);
+    }
+
+    /* Badges */
+    .badge {
+      background-color: rgba(228, 172, 1, 0.08);
+      color: var(--accent-gold);
+      border: 1px solid rgba(228, 172, 1, 0.25);
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      border-radius: 20px;
+      display: inline-block;
+    }
+
+    /* --- HEADER --- */
+    header {
+      background-color: rgba(18, 18, 18, 0.9);
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.5rem;
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--accent-gold);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-link {
+      font-weight: 500;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--accent-gold);
+    }
+
+    /* --- PROFILE BANNER BACKGROUND --- */
+    .profile-banner-bg {
+      height: 580px;
+      background-color: var(--bg-color);
+      background-image: 
+        linear-gradient(to bottom, rgba(18, 18, 18, 0) 0%, rgba(18, 18, 18, 0.1) 75%, var(--bg-color) 100%),
+        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    /* --- PROFILE HERO (FLOATING CARD LAYOUT) --- */
+    .profile-hero {
+      position: relative;
+      margin-top: -415px; /* Pulls the hero card up to overlap the background banner */
+      z-index: 10;
+      margin-bottom: 50px;
+    }
+
+    .hero-card {
+      background-color: rgba(26, 26, 26, 0.75); /* Semi-transparent to integrate background image */
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 24px; /* Rounded corners */
+      padding: 50px;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        text-align: center;
+      }
+      .hero-photo-wrapper {
+        max-width: 340px;
+        margin: 0 auto;
+      }
+      .hero-meta {
+        justify-content: center;
+      }
+    }
+
+    .hero-photo-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+      aspect-ratio: 4/5;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+    }
+
+    .hero-photo-wrapper:hover .hero-photo {
+      transform: scale(1.04);
+    }
+
+    .hero-badge-top {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(26, 26, 26, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .hero-badge-bottom {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(26, 26, 26, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-color);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    }
+
+    .hero-eyebrow {
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--text-main) 70%, #94a3b8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .stars {
+      display: flex;
+      color: var(--accent-gold);
+      gap: 3px;
+    }
+
+    .stars svg {
+      width: 18px;
+      height: 18px;
+      fill: currentColor;
+    }
+
+    .hero-price {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      background-color: rgba(255, 255, 255, 0.03);
+      padding: 6px 16px;
+      border-radius: 30px;
+      border: 1px solid var(--border-color);
+    }
+
+    .hero-price span {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .hero-description {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      max-width: 600px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    /* --- STATS SECTION --- */
+    .stats-section {
+      background-color: #161616;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 35px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-number {
+      font-family: var(--font-heading);
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* --- MAIN CONTENT LAYOUT --- */
+    .profile-main-layout {
+      padding: 60px 0 100px 0;
+    }
+
+    .layout-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1.4fr;
+      gap: 48px;
+      margin-bottom: 60px;
+    }
+
+    @media (max-width: 992px) {
+      .layout-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 25px;
+      position: relative;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 60px;
+      height: 3px;
+      background-color: var(--accent-gold);
+      border-radius: 2px;
+    }
+
+    /* Biography Details */
+    .about-text p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+      color: #cbd5e1;
+    }
+
+    /* Specialties */
+    .specialties-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    @media (max-width: 600px) {
+      .specialties-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spec-item {
+      display: flex;
+      gap: 15px;
+      align-items: flex-start;
+      background-color: #1e1e1e;
+      border: 1px solid var(--border-color);
+      padding: 20px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .spec-icon {
+      color: var(--accent-gold);
+      flex-shrink: 0;
+      background-color: rgba(228, 172, 1, 0.08);
+      padding: 10px;
+      border-radius: 10px;
+      width: 44px;
+      height: 44px;
+    }
+
+    .spec-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .spec-desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Sticky Profile Sidebar Card */
+    .sticky-profile-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      box-shadow: var(--shadow-premium);
+      position: sticky;
+      top: 110px;
+      text-align: center;
+      overflow: hidden; /* Ensures banner image fits rounded corners */
+    }
+
+    .sidebar-banner-bg {
+      height: 100px;
+      background-image: 
+        linear-gradient(to bottom, rgba(18, 18, 18, 0.1) 0%, rgba(18, 18, 18, 0.5) 60%, var(--card-bg) 100%),
+        url('https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1920');
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar-card-content {
+      padding: 0 28px 35px 28px;
+    }
+
+    .sidebar-avatar {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--accent-gold);
+      margin: -50px auto 20px auto; /* Overlaps the mini banner */
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    .sidebar-tutor-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .sidebar-tutor-role {
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .sidebar-stat-list {
+      margin-bottom: 30px;
+      border-top: 1px solid var(--border-color);
+      border-bottom: 1px solid var(--border-color);
+      padding: 20px 0;
+      text-align: left;
+    }
+
+    .sidebar-stat-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-stat-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .sidebar-stat-label {
+      color: var(--text-muted);
+    }
+
+    .sidebar-stat-val {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .sidebar-book-btn {
+      width: 100%;
+      padding: 16px 20px;
+    }
+
+    .sidebar-social-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+    
+    .sidebar-social-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      color: var(--text-main);
+      transition: all 0.3s ease;
+    }
+
+    .sidebar-social-btn:hover {
+      background-color: var(--card-bg-hover);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* --- PRICING GRID --- */
+    .pricing-section {
+      margin-top: 20px;
+      margin-bottom: 60px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 992px) {
+      .pricing-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pricing-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 30px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.2);
+      background-color: var(--card-bg-hover);
+    }
+
+    .pricing-card.selected {
+      border: 2px solid var(--accent-gold);
+      background-color: rgba(228, 172, 1, 0.02);
+      box-shadow: var(--shadow-premium), 0 0 25px rgba(228, 172, 1, 0.15);
+    }
+
+    .card-select-indicator {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .pricing-card.selected .card-select-indicator {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold);
+    }
+
+    .card-select-indicator::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--text-dark);
+      opacity: 0;
+      transition: all 0.2s ease;
+    }
+
+    .pricing-card.selected .card-select-indicator::after {
+      opacity: 1;
+    }
+
+    .card-ribbon {
+      position: absolute;
+      top: 15px;
+      left: 20px;
+      background: linear-gradient(135deg, var(--accent-gold) 0%, #f59e0b 100%);
+      color: var(--text-dark);
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(245, 158, 11, 0.2);
+    }
+
+    .card-header-spacer {
+      height: 20px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+      color: var(--text-main);
+      padding-top: 5px;
+    }
+
+    .card-price-row {
+      margin-bottom: 20px;
+    }
+
+    .card-price {
+      font-family: var(--font-heading);
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .pricing-card.selected .card-price {
+      color: var(--accent-gold);
+    }
+
+    .card-price-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .card-discount-badge {
+      display: inline-block;
+      background-color: rgba(16, 185, 129, 0.1);
+      color: var(--accent-green);
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+
+    .card-features {
+      list-style: none;
+      margin-top: 10px;
+      margin-bottom: 25px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .card-features li {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-features svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent-gold);
+      flex-shrink: 0;
+    }
+
+    .card-btn {
+      width: 100%;
+      text-align: center;
+      padding: 10px 15px;
+      font-size: 0.8rem;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .pricing-card.selected .card-btn {
+      background-color: var(--accent-gold);
+      color: var(--text-dark);
+    }
+
+    /* Portfolios links */
+    .social-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #1e1e1e;
+      border: 1px solid var(--border-color);
+      padding: 12px 20px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    .social-btn:hover {
+      background-color: var(--card-bg-hover);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* --- THE BOOKING WINDOW OVERLAY (MODAL SYSTEM) --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(18, 18, 18, 0.95);
+      backdrop-filter: blur(12px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s ease;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* The main booking window overlay container */
+    .modal-booking-window {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      max-width: 950px;
+      width: 94%;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-premium);
+      transform: translateY(30px);
+      transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+      position: relative;
+    }
+
+    .modal-overlay.active .modal-booking-window {
+      transform: translateY(0);
+    }
+
+    /* Top gold border accent */
+    .modal-booking-window::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--accent-gold);
+      border-radius: 20px 20px 0 0;
+      z-index: 10;
+    }
+
+    /* Close Button */
+    .modal-close-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      font-size: 1.5rem;
+      line-height: 1;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .modal-close-btn:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    /* Split Grid Inside Booking Window */
+    .booking-window-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      min-height: 600px;
+    }
+
+    @media (max-width: 900px) {
+      .booking-window-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Side: Pricing table & Calendar Panel */
+    .booking-window-schedule {
+      padding: 40px;
+      border-right: 1px solid var(--border-color);
+    }
+
+    @media (max-width: 900px) {
+      .booking-window-schedule {
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+        padding: 30px;
+      }
+    }
+
+    /* Right Side: Checkout Form & Summary Panel */
+    .booking-window-checkout {
+      padding: 40px;
+      background-color: rgba(0,0,0,0.15);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (max-width: 900px) {
+      .booking-window-checkout {
+        padding: 30px;
+      }
+    }
+
+    /* Step Headers */
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .step-number {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      background-color: var(--accent-gold);
+      color: var(--text-dark);
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.8rem;
+    }
+
+    .step-title {
+      font-size: 1.1rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+    }
+
+    /* --- STEP 1: COMPACT HORIZONTAL PRICING TABLE INSIDE MODAL --- */
+    .modal-pricing-table {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .modal-price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .modal-price-row:hover {
+      border-color: rgba(228, 172, 1, 0.3);
+      background-color: rgba(255, 255, 255, 0.04);
+    }
+
+    .modal-price-row.selected {
+      border-color: var(--accent-gold);
+      background-color: rgba(228, 172, 1, 0.04);
+      box-shadow: 0 4px 15px rgba(228, 172, 1, 0.05);
+    }
+
+    .row-left-content {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .row-radio {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+    }
+
+    .modal-price-row.selected .row-radio {
+      border-color: var(--accent-gold);
+      background-color: var(--accent-gold);
+    }
+
+    .row-radio::after {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--text-dark);
+      opacity: 0;
+    }
+
+    .modal-price-row.selected .row-radio::after {
+      opacity: 1;
+    }
+
+    .row-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .row-badge {
+      background-color: rgba(228, 172, 1, 0.1);
+      color: var(--accent-gold);
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-left: 8px;
+      text-transform: uppercase;
+    }
+
+    .row-price-val {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+    }
+
+    /* Calendar Grid */
+    .calendar-container {
+      margin-bottom: 25px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 25px;
+    }
+
+    .calendar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .calendar-nav-btn {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      cursor: pointer;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .calendar-nav-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .day-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 5px;
+      text-transform: uppercase;
+    }
+
+    .calendar-day {
+      aspect-ratio: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: all 0.2s ease;
+      color: rgba(255,255,255,0.25);
+      border: 1px solid transparent;
+      position: relative;
+    }
+
+    .calendar-day.available {
+      color: var(--text-main);
+      font-weight: 600;
+      background-color: rgba(255,255,255,0.02);
+      border-color: rgba(255,255,255,0.04);
+    }
+
+    .calendar-day.available:hover {
+      border-color: var(--accent-gold);
+      background-color: rgba(228, 172, 1, 0.05);
+    }
+
+    .calendar-day.selected {
+      background-color: var(--accent-gold) !important;
+      color: var(--text-dark) !important;
+      font-weight: 700;
+      box-shadow: 0 4px 10px rgba(228, 172, 1, 0.3);
+    }
+
+    /* Availability dot */
+    .calendar-day.available::after {
+      content: '';
+      position: absolute;
+      bottom: 4px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--accent-green);
+    }
+
+    .calendar-day.selected::after {
+      background-color: var(--text-dark);
+    }
+
+    .calendar-day.disabled {
+      color: rgba(255, 255, 255, 0.08);
+      cursor: not-allowed;
+    }
+
+    /* Time Slots Picker */
+    .time-container {
+      margin-bottom: 0;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+    }
+
+    .time-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .time-slot {
+      background-color: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border-color);
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .time-slot:hover {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    .time-slot.selected {
+      background-color: rgba(228, 172, 1, 0.1);
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+      box-shadow: 0 4px 10px rgba(228, 172, 1, 0.15);
+    }
+
+    /* Summary Details Row */
+    .booking-summary {
+      background-color: rgba(0,0,0,0.15);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 25px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.8rem;
+    }
+
+    .summary-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-row.total {
+      border-top: 1px solid var(--border-color);
+      margin-top: 12px;
+      padding-top: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .summary-value {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .summary-total-price {
+      color: var(--accent-gold);
+      font-size: 1.25rem;
+      font-family: var(--font-heading);
+      font-weight: 800;
+    }
+
+    /* Checkout fields */
+    .checkout-form {
+      margin-bottom: 25px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--text-muted);
+    }
+
+    .form-input {
+      width: 100%;
+      background-color: rgba(0,0,0,0.25);
+      border: 1px solid var(--border-color);
+      padding: 11px 14px;
+      border-radius: 8px;
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      transition: all 0.3s ease;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 10px rgba(228, 172, 1, 0.1);
+    }
+
+    .window-book-btn {
+      width: 100%;
+      padding: 15px 20px;
+      font-size: 0.9rem;
+    }
+
+    /* --- REVIEWS --- */
+    .reviews-section {
+      border-top: 1px solid var(--border-color);
+      padding: 80px 0;
+      background-color: #121212;
+    }
+
+    .reviews-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 40px;
+    }
+
+    .rating-summary {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .rating-score {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 900px) {
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .review-card {
+      background-color: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .review-card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+    }
+
+    .review-author-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .review-avatar-placeholder {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background-color: rgba(228, 172, 1, 0.08);
+      border: 1px solid rgba(228, 172, 1, 0.25);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+      flex-shrink: 0;
+    }
+
+    .review-author-name {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-main);
+    }
+
+    .review-author-meta {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .review-rating {
+      color: var(--accent-gold);
+      display: flex;
+      gap: 2px;
+    }
+
+    .review-rating svg {
+      width: 14px;
+      height: 14px;
+      fill: currentColor;
+    }
+
+    .review-package-badge {
+      display: inline-block;
+      align-self: flex-start;
+      background-color: rgba(255, 255, 255, 0.04);
+      color: var(--text-muted);
+      border: 1px solid var(--border-color);
+      padding: 3px 8px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .review-text {
+      font-size: 0.88rem;
+      line-height: 1.6;
+      color: #cbd5e1;
+      margin-bottom: 16px;
+      flex-grow: 1;
+    }
+
+    .review-date {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-align: right;
+    }
+
+    /* --- CTA SECTION --- */
+    .bottom-cta {
+      background: linear-gradient(135deg, #181818 0%, #0d0d0d 100%);
+      padding: 100px 0;
+      text-align: center;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .bottom-cta-inner {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .bottom-cta h2 {
+      font-size: 2.8rem;
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .bottom-cta p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-bottom: 35px;
+    }
+
+    /* --- FOOTER --- */
+    footer {
+      background-color: #0d0d0d;
+      border-top: 1px solid var(--border-color);
+      padding: 80px 0 40px 0;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 50px;
+      margin-bottom: 50px;
+    }
+
+    @media (max-width: 768px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+    }
+
+    .footer-col h5 {
+      font-family: var(--font-heading);
+      color: var(--text-main);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-heading);
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    .footer-logo span {
+      color: var(--accent-gold);
+    }
+
+    .footer-desc {
+      margin-bottom: 20px;
+      max-width: 300px;
+    }
+
+    .footer-links {
+      list-style: none;
+    }
+
+    .footer-links li {
+      margin-bottom: 12px;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-gold);
+      padding-left: 4px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- --- HEADER --- -->
+  <header>
+    <div class="container header-inner">
+      <a href="https://anim.works" class="logo">
+        ANIM<span>WORKS</span>
+      </a>
+      <nav>
+        <a href="https://anim.works" class="nav-link">Home</a>
+        <a href="#" class="nav-link active">Tutors</a>
+        <a href="#" class="nav-link">Pricing</a>
+        <a href="#" class="nav-link">About</a>
+        <a href="#" class="nav-link">Contact</a>
+      </nav>
+      <div class="header-cta">
+        <button onclick="openBookingWindow()" class="btn btn-outline" style="padding: 10px 20px; font-size: 0.8rem;">Book Session</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- --- PROFILE BANNER BACKGROUND AREA --- -->
+  <div class="profile-banner-bg"></div>
+
+  <!-- --- PROFILE HERO (FLOATING CARD LAYOUT) --- -->
+  <section class="profile-hero">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-photo-wrapper">
+            <img class="hero-photo" src="https://anim.works/wp-content/uploads/2026/01/1W6A0130.jpg" alt="Harvey Newman">
+            <div class="badge hero-badge-top">15+ Years Industry Exp</div>
+            <div class="badge hero-badge-bottom">New Tutor</div>
+          </div>
+          <div>
+            <span class="hero-eyebrow">3D Anim & Rigging Tutor</span>
+            <h1 class="hero-title">Harvey Newman</h1>
+            
+            <div class="hero-meta">
+              <div class="stars">
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+              <div class="hero-price">Coaching Rates: <span>£40/hr</span></div>
+            </div>
+
+            <p class="hero-description">
+              Gameplay animation supervisor and character rigger with 15+ years in major AAA studios (Sony, EA, DICE). Get custom, industry-standard coaching to elevate your skills and land a job.
+            </p>
+
+            <div class="hero-actions">
+              <button onclick="openBookingWindow()" class="btn">Book Coaching Session</button>
+              <a href="#about" class="btn btn-outline">Read Bio</a>
+            </div>
+
+            <!-- Social Portfolios Links -->
+            <div class="social-links" style="margin-top: 25px;">
+              <a href="https://artstation.com" target="_blank" class="social-btn">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg>
+                ArtStation Portfolio
+              </a>
+              <a href="https://youtube.com" target="_blank" class="social-btn">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.108C19.518 3.5 12 3.5 12 3.5s-7.518 0-9.388.555A3.003 3.003 0 00.5 6.163C0 8.07 0 12 0 12s0 3.93.5 5.837a3.003 3.003 0 002.11 2.108c1.87.556 9.388.556 9.388.556s7.518 0 9.388-.556a3.003 3.003 0 002.11-2.108c.5-1.907.5-5.837.5-5.837s0-3.93-.5-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                Vimeo Showreel
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- STATS ROW --- -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <div class="stat-card">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Sony / EA</div>
+        <div class="stat-label">Studio Veteran</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">3</div>
+        <div class="stat-label">Sessions Coached</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">Active</div>
+        <div class="stat-label">Coaching Status</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- --- MAIN LAYOUT --- -->
+  <section class="profile-main-layout">
+    <div class="container">
+      
+      <div class="layout-grid">
+        <!-- Left Column: Biography & Specialties -->
+        <div>
+          <!-- About Section -->
+          <div id="about" class="about-text">
+            <h2 class="section-title">Meet Harvey Newman</h2>
+            <p>
+              Harvey Newman is a veteran gameplay animator and supervisor with over 15 years of professional industry experience. Having worked at Sony, EA, and DICE on flagship franchises like <strong>Star Wars Battlefront</strong>, <strong>Battlefield</strong>, and <strong>Horizon Zero Dawn</strong>, Harvey brings high-level studio techniques directly to your coaching.
+            </p>
+            <p>
+              Specializing in complex gameplay animation, combat mechanics, and custom rigging setups, he helps junior and intermediate animators polish their portfolio reels, optimize workflows, and land their dream studio jobs.
+            </p>
+          </div>
+
+          <!-- Specialties -->
+          <div style="margin-bottom: 40px;">
+            <h3 class="section-title" style="font-size: 1.4rem;">Core Coaching Topics</h3>
+            <div class="specialties-grid">
+              <div class="spec-item">
+                <svg class="spec-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122" />
+                </svg>
+                <div>
+                  <h4 class="spec-title">Gameplay Animation</h4>
+                  <p class="spec-desc">Learn keyframe mechanics, combat timing, and clean locomotion cycles.</p>
+                </div>
+              </div>
+              <div class="spec-item">
+                <svg class="spec-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                </svg>
+                <div>
+                  <h4 class="spec-title">Rigging Pipelines</h4>
+                  <p class="spec-desc">Build flexible skeleton chains and custom controller rigs in Maya.</p>
+                </div>
+              </div>
+              <div class="spec-item">
+                <svg class="spec-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                </svg>
+                <div>
+                  <h4 class="spec-title">Reel & Resume Review</h4>
+                  <p class="spec-desc">Get critical feedback on your animation reels to stand out to recruiters.</p>
+                </div>
+              </div>
+              <div class="spec-item">
+                <svg class="spec-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                <div>
+                  <h4 class="spec-title">Mentorship</h4>
+                  <p class="spec-desc">Learn studio pipelines, file structure conventions, and job-hunting tips.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Portfolios/Links -->
+          <div>
+            <h3 class="section-title" style="font-size: 1.4rem;">Portfolios & Reels</h3>
+            <div class="social-links">
+              <a href="https://artstation.com" target="_blank" class="social-btn">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.53c-.26-.81-1-1.4-1.9-1.4h-1v-3c0-.55-.45-1-1-1h-6v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.4z"/></svg>
+                ArtStation Portfolio
+              </a>
+              <a href="https://youtube.com" target="_blank" class="social-btn">
+                <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 00-2.11-2.108C19.518 3.5 12 3.5 12 3.5s-7.518 0-9.388.555A3.003 3.003 0 00.5 6.163C0 8.07 0 12 0 12s0 3.93.5 5.837a3.003 3.003 0 002.11 2.108c1.87.556 9.388.556 9.388.556s7.518 0 9.388-.556a3.003 3.003 0 002.11-2.108c.5-1.907.5-5.837.5-5.837s0-3.93-.5-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                Vimeo Showreel
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Sticky Summary Card -->
+        <div>
+          <div class="sticky-profile-card">
+            <div class="sidebar-banner-bg"></div>
+            <div class="sidebar-card-content">
+              <img class="sidebar-avatar" src="https://anim.works/wp-content/uploads/2026/01/1W6A0130.jpg" alt="Harvey Newman">
+              <h4 class="sidebar-tutor-name">Harvey Newman</h4>
+              <div class="sidebar-tutor-role">Gameplay Anim Supervisor</div>
+              
+              <div class="sidebar-stat-list">
+                <div class="sidebar-stat-item">
+                  <span class="sidebar-stat-label">Coaching Rate:</span>
+                  <span class="sidebar-stat-val">£40.00 / hr</span>
+                </div>
+                <div class="sidebar-stat-item">
+                  <span class="sidebar-stat-label">Availability:</span>
+                  <span class="sidebar-stat-val" style="color: var(--accent-green);">Slots Available</span>
+                </div>
+                <div class="sidebar-stat-item">
+                  <span class="sidebar-stat-label">Experience:</span>
+                  <span class="sidebar-stat-val">15+ Years AAA</span>
+                </div>
+                <div class="sidebar-stat-item">
+                  <span class="sidebar-stat-label">Coached:</span>
+                  <span class="sidebar-stat-val">New Tutor</span>
+                </div>
+              </div>
+
+              <button onclick="openBookingWindow()" class="btn sidebar-book-btn">Book a Session</button>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: 12px;">Secure checkout processed via Stripe</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRICING CARDS -->
+      <div id="pricing-anchor" class="pricing-section">
+        <h2 class="section-title">Coaching & Mentorship Packages</h2>
+        
+        <div class="pricing-grid">
+          <!-- Card 1: 1 Hour -->
+          <div class="pricing-card" id="card-1" onclick="selectCard(1)">
+            <div class="card-select-indicator"></div>
+            <div>
+              <div class="card-header-spacer"></div>
+              <h4 class="card-title">1-Hour Focus Session</h4>
+              <div class="card-price-row">
+                <span class="card-price">£40</span>
+                <span class="card-price-label">/ total</span>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                Direct feedback and critical critique.
+              </p>
+              <ul class="card-features">
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  1-on-1 video call review
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Frame-by-frame reel notes
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Q&A on production issues
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-outline card-btn" onclick="event.stopPropagation(); selectCard(1); openBookingWindow();">Book Session</button>
+          </div>
+
+          <!-- Card 2: 5 Hours (Gold Accent - Popular) -->
+          <div class="pricing-card selected" id="card-5" onclick="selectCard(5)">
+            <div class="card-ribbon">Most Popular</div>
+            <div class="card-select-indicator"></div>
+            <div>
+              <div class="card-header-spacer"></div>
+              <h4 class="card-title">5-Hour Combat Pack</h4>
+              <div class="card-price-row">
+                <span class="card-price">£185</span>
+                <span class="card-price-label">/ total</span>
+                <div>
+                  <span class="card-discount-badge">Save 8% (£37/hr)</span>
+                </div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                Dive deeper into character animation.
+              </p>
+              <ul class="card-features">
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Locomotion & combat cycles
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Full joint rigging guide
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Intermediate reel feedback
+                </li>
+              </ul>
+            </div>
+            <button class="btn card-btn" onclick="event.stopPropagation(); selectCard(5); openBookingWindow();">Book Package</button>
+          </div>
+
+          <!-- Card 3: 10 Hours (Best Value) -->
+          <div class="pricing-card" id="card-10" onclick="selectCard(10)">
+            <div class="card-select-indicator"></div>
+            <div>
+              <div class="card-header-spacer"></div>
+              <h4 class="card-title">10-Hour AAA Mentorship</h4>
+              <div class="card-price-row">
+                <span class="card-price">£350</span>
+                <span class="card-price-label">/ total</span>
+                <div>
+                  <span class="card-discount-badge">Save 12.5% (£35/hr)</span>
+                </div>
+              </div>
+              <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 20px;">
+                Full-scale coaching & job preparation.
+              </p>
+              <ul class="card-features">
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Complete mechanics portfolio
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Custom animation rigs
+                </li>
+                <li>
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+                  Studio hiring prep & network
+                </li>
+              </ul>
+            </div>
+            <button class="btn btn-outline card-btn" onclick="event.stopPropagation(); selectCard(10); openBookingWindow();">Book Mentorship</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  
+  <!-- --- REVIEWS --- -->
+  <section class="reviews-section">
+    <div class="container">
+      <div class="reviews-header">
+        <div>
+          <h2 class="section-title" style="margin-bottom: 5px;">Student Feedback</h2>
+          <p style="color: var(--text-muted);">Reviews from animation students</p>
+        </div>
+        <div class="rating-summary">
+          <div class="rating-score">5.0</div>
+          <div>
+            <div class="stars" style="color: var(--accent-gold); margin-bottom: 5px;">
+              <svg viewBox="0 0 20 20" style="width:18px;height:18px;fill:currentColor;"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" style="width:18px;height:18px;fill:currentColor;"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" style="width:18px;height:18px;fill:currentColor;"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" style="width:18px;height:18px;fill:currentColor;"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              <svg viewBox="0 0 20 20" style="width:18px;height:18px;fill:currentColor;"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+            </div>
+            <div style="font-size: 0.85rem; color: var(--text-muted);">3 ratings total</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="review-author-info">
+                <div class="review-avatar-placeholder">MT</div>
+                <div>
+                  <div class="review-author-name">Marcus Thorne</div>
+                  <div class="review-author-meta">Junior Animator at Ubisoft</div>
+                </div>
+              </div>
+              <div class="review-rating">
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+            <div class="review-package-badge">10-Hour AAA Mentorship</div>
+            <p class="review-text">"Harvey's mentorship completely changed my perspective on locomotion and combat cycles. His experience at EA and DICE shows in the details—he taught me how to budget my keyframes, construct clean transitions, and structure my reel. I landed my first AAA junior role just 3 weeks after completing my mentorship block! Best investment I've made."</p>
+          </div>
+          <div class="review-date">March 2026</div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="review-author-info">
+                <div class="review-avatar-placeholder">SJ</div>
+                <div>
+                  <div class="review-author-name">Sarah Jenkins</div>
+                  <div class="review-author-meta">Gameplay Animator at Playground Games</div>
+                </div>
+              </div>
+              <div class="review-rating">
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+            <div class="review-package-badge">5-Hour Combat Pack</div>
+            <p class="review-text">"The combat pack was exactly what I needed. Harvey is incredibly thorough. He breaks down reference frames, joint mechanics, and pipeline issues in Maya that you just don't learn in school. The video review critiques were incredibly detailed, and the custom rigs he shared are now my primary testing ground."</p>
+          </div>
+          <div class="review-date">May 2026</div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div>
+            <div class="review-top">
+              <div class="review-author-info">
+                <div class="review-avatar-placeholder">DW</div>
+                <div>
+                  <div class="review-author-name">Daniel Wu</div>
+                  <div class="review-author-meta">Character Rigger & Animator</div>
+                </div>
+              </div>
+              <div class="review-rating">
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                <svg viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              </div>
+            </div>
+            <div class="review-package-badge">1-Hour Focus Session</div>
+            <p class="review-text">"I booked a 1-hour session to get feedback on my gameplay reel. In just 60 minutes, Harvey completely restructured my main sequences. He pointed out small details in my root motion and weight shifts that improved the readability of my combat animations immediately. Highly recommend if you want to stand out to recruiters!"</p>
+          </div>
+          <div class="review-date">June 2026</div>
+        </div>
+      </div>
+    </div>
+  </section>ection>
+
+  <!-- --- CTA --- -->
+  <section class="bottom-cta">
+    <div class="container bottom-cta-inner">
+      <h2>Ready to level up?</h2>
+      <p>Book a 1-on-1 session with Harvey Newman today. Take your gameplay animation, rigging, and frame mechanics to professional studio standard.</p>
+      <button onclick="openBookingWindow()" class="btn">Book Session Now</button>
+    </div>
+  </section>
+
+  <!-- --- FOOTER --- -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo">ANIM<span>WORKS</span></div>
+          <p class="footer-desc">Professional 1-on-1 animation coaching and mentorship for gameplay animators.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Quick Links</h5>
+          <ul class="footer-links">
+            <li><a href="https://anim.works">Home</a></li>
+            <li><a href="#">Tutors Directory</a></li>
+            <li><a href="#">Coaching Packages</a></li>
+            <li><a href="#">Student Showcase</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Support</h5>
+          <ul class="footer-links">
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Booking Rules</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 AnimWorks. All rights reserved.</p>
+        <p>Built with precision for professional animators.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- --- THE OVERLAY BOOKING WINDOW --- -->
+  <div class="modal-overlay" id="booking-window-overlay" onclick="closeBookingWindowOnOverlay(event)">
+    <div class="modal-booking-window">
+      <!-- Close Button -->
+      <button class="modal-close-btn" onclick="closeBookingWindow()">&times;</button>
+      
+      <div class="booking-window-grid">
+        
+        <!-- Left Side: Pricing Table (Step 1) + Calendar Picker (Step 2) -->
+        <div class="booking-window-schedule">
+          
+          <!-- STEP 1: CHOOSE PACKAGE -->
+          <div class="step-header" style="margin-bottom: 16px;">
+            <div class="step-number">1</div>
+            <div class="step-title">Choose Coaching Package</div>
+          </div>
+
+          <div class="modal-pricing-table">
+            <!-- 1 Hour Row -->
+            <div class="modal-price-row" id="row-1" onclick="selectRow(1)">
+              <div class="row-left-content">
+                <div class="row-radio"></div>
+                <span class="row-title">1-Hour Focus Session</span>
+              </div>
+              <span class="row-price-val">£40</span>
+            </div>
+
+            <!-- 5 Hour Row -->
+            <div class="modal-price-row selected" id="row-5" onclick="selectRow(5)">
+              <div class="row-left-content">
+                <div class="row-radio"></div>
+                <span class="row-title">5-Hour Combat Pack <span class="row-badge">Popular</span></span>
+              </div>
+              <span class="row-price-val">£185</span>
+            </div>
+
+            <!-- 10 Hour Row -->
+            <div class="modal-price-row" id="row-10" onclick="selectRow(10)">
+              <div class="row-left-content">
+                <div class="row-radio"></div>
+                <span class="row-title">10-Hour AAA Mentorship <span class="row-badge">Best Value</span></span>
+              </div>
+              <span class="row-price-val">£350</span>
+            </div>
+          </div>
+
+          <!-- STEP 2: SELECT DATE & TIME -->
+          <div class="step-header" style="margin-bottom: 16px;">
+            <div class="step-number">2</div>
+            <div class="step-title">Select Date & Time</div>
+          </div>
+
+          <!-- Calendar Picker -->
+          <div class="calendar-container">
+            <div class="calendar-header">
+              <span id="calendar-month-year">June 2026</span>
+              <div>
+                <button class="calendar-nav-btn" onclick="prevMonth()">
+                  <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+                <button class="calendar-nav-btn" onclick="nextMonth()">
+                  <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+            
+            <div class="calendar-grid" id="calendar-grid-days">
+              <!-- Day Labels -->
+              <div class="day-label">Mo</div>
+              <div class="day-label">Tu</div>
+              <div class="day-label">We</div>
+              <div class="day-label">Th</div>
+              <div class="day-label">Fr</div>
+              <div class="day-label">Sa</div>
+              <div class="day-label">Su</div>
+            </div>
+          </div>
+
+          <!-- Time Slots Grid -->
+          <div class="time-container">
+            <div class="time-title">AVAILABLE TIMES (BST / UTC+1):</div>
+            <div class="time-grid" id="time-grid-slots">
+              <div class="time-slot" onclick="selectTime(this, '09:00 AM')">09:00 AM</div>
+              <div class="time-slot" onclick="selectTime(this, '11:30 AM')">11:30 AM</div>
+              <div class="time-slot" onclick="selectTime(this, '02:00 PM')">02:00 PM</div>
+              <div class="time-slot" onclick="selectTime(this, '04:30 PM')">04:30 PM</div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Checkout Form & Summary Panel (Step 3) -->
+        <div class="booking-window-checkout">
+          <div>
+            <div class="step-header" style="margin-bottom: 20px;">
+              <div class="step-number">3</div>
+              <div class="step-title">Review & Booking Details</div>
+            </div>
+
+            <!-- Student Form Fields -->
+            <div class="checkout-form">
+              <div class="form-group">
+                <label class="form-label">Full Name</label>
+                <input type="text" class="form-input" placeholder="Frederick Michael" id="checkout-name">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email Address</label>
+                <input type="email" class="form-input" placeholder="frederick.e.michael@gmail.com" id="checkout-email">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Tutor Account ID</label>
+                <input type="text" class="form-input" placeholder="aw_tutor_user_id (Optional)" id="checkout-tutor-id" value="26037" disabled>
+              </div>
+            </div>
+
+            <!-- Summary Table -->
+            <div class="booking-summary">
+              <div class="summary-row">
+                <span>Selected Plan:</span>
+                <span class="summary-value" id="summary-package" style="color: var(--accent-gold);">5-Hour Combat Pack</span>
+              </div>
+              <div class="summary-row">
+                <span>Selected Date:</span>
+                <span class="summary-value" id="summary-date">Select a day</span>
+              </div>
+              <div class="summary-row">
+                <span>Selected Time (BST):</span>
+                <span class="summary-value" id="summary-time">Select a time</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total Cost (WooCommerce):</span>
+                <span class="summary-value summary-total-price" id="summary-total">£185</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkout Confirm Action Button -->
+          <button class="btn window-book-btn" onclick="submitBookingCheckout()">Confirm Booking & Pay</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State management
+    let selectedHours = 5;
+    let selectedPrice = 185;
+    let selectedDate = null;
+    let selectedTime = null;
+
+    // Pricing packages mapping
+    const packages = {
+      1: { name: "1-Hour Focus Session", price: 40, priceText: "£40" },
+      5: { name: "5-Hour Combat Pack", price: 185, priceText: "£185" },
+      10: { name: "10-Hour AAA Mentorship", price: 350, priceText: "£350" }
+    };
+
+    // Calendar generation variables
+    let currentYear = 2026;
+    let currentMonth = 5; // June is index 5
+    const monthNames = [
+      "January", "February", "March", "April", "May", "June", 
+      "July", "August", "September", "October", "November", "December"
+    ];
+
+    // Initialize calendar on load
+    document.addEventListener("DOMContentLoaded", () => {
+      renderCalendar();
+      updateSummary();
+    });
+
+    // Select package via main page pricing cards
+    function selectCard(hours) {
+      selectedHours = hours;
+      selectedPrice = packages[hours].price;
+
+      // Sync active state in main page cards
+      document.querySelectorAll(".pricing-card").forEach(card => card.classList.remove("selected"));
+      const selectedCard = document.getElementById(`card-${hours}`);
+      if (selectedCard) {
+        selectedCard.classList.add("selected");
+      }
+
+      // Sync active state in modal rows
+      document.querySelectorAll(".modal-price-row").forEach(row => row.classList.remove("selected"));
+      const selectedRow = document.getElementById(`row-${hours}`);
+      if (selectedRow) {
+        selectedRow.classList.add("selected");
+      }
+
+      // Update card buttons
+      document.querySelectorAll(".card-btn").forEach((btn, index) => {
+        const btnHours = [1, 5, 10][index];
+        if (btnHours === hours) {
+          btn.innerText = "Selected";
+          btn.className = "btn card-btn";
+        } else {
+          btn.innerText = btnHours === 1 ? "Book Session" : (btnHours === 5 ? "Book Package" : "Book Mentorship");
+          btn.className = "btn btn-outline card-btn";
+        }
+      });
+
+      updateSummary();
+    }
+
+    // Select package directly via modal rows (Step 1 inside Booking Window)
+    function selectRow(hours) {
+      selectedHours = hours;
+      selectedPrice = packages[hours].price;
+
+      // Highlight selected row in modal
+      document.querySelectorAll(".modal-price-row").forEach(row => row.classList.remove("selected"));
+      document.getElementById(`row-${hours}`).classList.add("selected");
+
+      // Sync with main page pricing cards
+      document.querySelectorAll(".pricing-card").forEach(card => card.classList.remove("selected"));
+      const selectedCard = document.getElementById(`card-${hours}`);
+      if (selectedCard) {
+        selectedCard.classList.add("selected");
+      }
+
+      // Sync card buttons
+      document.querySelectorAll(".card-btn").forEach((btn, index) => {
+        const btnHours = [1, 5, 10][index];
+        if (btnHours === hours) {
+          btn.innerText = "Selected";
+          btn.className = "btn card-btn";
+        } else {
+          btn.innerText = btnHours === 1 ? "Book Session" : (btnHours === 5 ? "Book Package" : "Book Mentorship");
+          btn.className = "btn btn-outline card-btn";
+        }
+      });
+
+      updateSummary();
+    }
+
+    // Select time slot
+    function selectTime(element, time) {
+      document.querySelectorAll(".time-slot").forEach(slot => slot.classList.remove("selected"));
+      element.classList.add("selected");
+      selectedTime = time;
+      updateSummary();
+    }
+
+    // Generate calendar days
+    function renderCalendar() {
+      const monthYearLabel = document.getElementById("calendar-month-year");
+      monthYearLabel.innerText = `${monthNames[currentMonth]} ${currentYear}`;
+
+      const grid = document.getElementById("calendar-grid-days");
+      
+      // Clear previous days (keep labels)
+      while (grid.children.length > 7) {
+        grid.removeChild(grid.lastChild);
+      }
+
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+      const adjustedFirstDay = firstDay === 0 ? 6 : firstDay - 1;
+      const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+
+      // Empty pad cells
+      for (let i = 0; i < adjustedFirstDay; i++) {
+        const pad = document.createElement("div");
+        pad.className = "calendar-day disabled";
+        grid.appendChild(pad);
+      }
+
+      // Fill days
+      for (let day = 1; day <= totalDays; day++) {
+        const dayBtn = document.createElement("div");
+        const dateObj = new Date(currentYear, currentMonth, day);
+        const dayOfWeek = dateObj.getDay();
+        const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+
+        if (isWeekend) {
+          dayBtn.className = "calendar-day disabled";
+          dayBtn.innerText = day;
+        } else {
+          dayBtn.className = "calendar-day available";
+          dayBtn.innerText = day;
+          
+          if (selectedDate && selectedDate.day === day && selectedDate.month === currentMonth && selectedDate.year === currentYear) {
+            dayBtn.classList.add("selected");
+          }
+
+          dayBtn.onclick = () => {
+            document.querySelectorAll(".calendar-day.available").forEach(d => d.classList.remove("selected"));
+            dayBtn.classList.add("selected");
+            selectedDate = { day, month: currentMonth, year: currentYear };
+            updateSummary();
+          };
+        }
+        grid.appendChild(dayBtn);
+      }
+    }
+
+    // Calendar navigation
+    function prevMonth() {
+      if (currentMonth === 0) {
+        currentMonth = 11;
+        currentYear--;
+      } else {
+        currentMonth--;
+      }
+      renderCalendar();
+    }
+
+    function nextMonth() {
+      if (currentMonth === 11) {
+        currentMonth = 0;
+        currentYear++;
+      } else {
+        currentMonth++;
+      }
+      renderCalendar();
+    }
+
+    // Sync state to summary fields
+    function updateSummary() {
+      document.getElementById("summary-package").innerText = packages[selectedHours].name;
+      document.getElementById("summary-total").innerText = packages[selectedHours].priceText;
+      
+      if (selectedDate) {
+        document.getElementById("summary-date").innerText = `${selectedDate.day} ${monthNames[selectedDate.month]} ${selectedDate.year}`;
+      } else {
+        document.getElementById("summary-date").innerText = "Select a day";
+      }
+
+      if (selectedTime) {
+        document.getElementById("summary-time").innerText = selectedTime;
+      } else {
+        document.getElementById("summary-time").innerText = "Select a time";
+      }
+    }
+
+    // Modal Control: Open Booking Window Overlay
+    function openBookingWindow() {
+      document.getElementById("booking-window-overlay").classList.add("active");
+      document.body.style.overflow = "hidden"; // Prevent background body scrolling
+    }
+
+    // Modal Control: Close Booking Window Overlay
+    function closeBookingWindow() {
+      document.getElementById("booking-window-overlay").classList.remove("active");
+      document.body.style.overflow = ""; // Re-enable background scrolling
+    }
+
+    // Close when clicking background overlay card spacer
+    function closeBookingWindowOnOverlay(event) {
+      if (event.target === document.getElementById("booking-window-overlay")) {
+        closeBookingWindow();
+      }
+    }
+
+    // Submit Booking Checkout Process
+    function submitBookingCheckout() {
+      if (!selectedDate) {
+        alert("Please select a session date on the calendar.");
+        return;
+      }
+      if (!selectedTime) {
+        alert("Please select an available time slot.");
+        return;
+      }
+
+      const name = document.getElementById("checkout-name").value;
+      const email = document.getElementById("checkout-email").value;
+
+      if (!name || !email) {
+        alert("Please enter your name and email address to process booking.");
+        return;
+      }
+
+      const dateText = `${selectedDate.day} ${monthNames[selectedDate.month]} ${selectedDate.year}`;
+      
+      // Simulate WooCommerce redirection
+      alert(`WooCommerce API Call: /wp-json/aw-coaching/v1/cart/add\n- Item: Coaching with Harvey Newman\n- Plan: ${packages[selectedHours].name}\n- Scheduled: ${dateText} at ${selectedTime} BST\n\nRedirecting to AnimWorks WooCommerce Checkout page...`);
+      
+      closeBookingWindow();
+    }
+  </script>
+</body>
+</html>
